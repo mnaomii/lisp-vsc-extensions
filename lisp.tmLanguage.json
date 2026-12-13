@@ -1,0 +1,134 @@
+{
+  "name": "Common Lisp",
+  "scopeName": "source.lisp",
+  "patterns": [
+    {
+      "include": "#comment-line"
+    },
+    {
+      "include": "#comment-block"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#character"
+    },
+    {
+      "include": "#definition"
+    },
+    {
+      "include": "#quote-operator"
+    },
+    {
+      "include": "#keyword-symbol"
+    },
+    {
+      "include": "#lambda-list-keyword"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#constant"
+    },
+    {
+      "include": "#special-form"
+    },
+    {
+      "include": "#builtin"
+    },
+    {
+      "include": "#operator"
+    }
+  ],
+  "repository": {
+    "comment-line": {
+      "name": "comment.line.semicolon.lisp",
+      "match": ";.*$"
+    },
+    "comment-block": {
+      "name": "comment.block.lisp",
+      "begin": "#\\|",
+      "end": "\\|#",
+      "patterns": [
+        {
+          "include": "#comment-block"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.lisp",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.lisp",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "character": {
+      "name": "constant.character.lisp",
+      "match": "#\\\\(?:[A-Za-z][A-Za-z0-9_-]+|.)"
+    },
+    "definition": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![^\\s()'`,\"])(defun|defmacro)(?![^\\s()'`,;\"])\\s+([^\\s()'`,;\"]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.lisp"
+            },
+            "2": {
+              "name": "entity.name.function.lisp"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<![^\\s()'`,\"])(defvar|defparameter|defconstant)(?![^\\s()'`,;\"])\\s+([^\\s()'`,;\"]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.lisp"
+            },
+            "2": {
+              "name": "variable.other.lisp"
+            }
+          }
+        }
+      ]
+    },
+    "quote-operator": {
+      "name": "keyword.operator.lisp",
+      "match": "#'|,@|['`,]"
+    },
+    "keyword-symbol": {
+      "name": "constant.other.symbol.lisp",
+      "match": "(?<![^\\s()'`,\"]):[^\\s()'`,;\"]+"
+    },
+    "lambda-list-keyword": {
+      "name": "storage.modifier.lisp",
+      "match": "(?i)(?<![^\\s()'`,\"])(?:&optional|&rest|&key|&aux|&body|&whole|&environment|&allow-other-keys)(?![^\\s()'`,;\"])"
+    },
+    "number": {
+      "name": "constant.numeric.lisp",
+      "match": "(?<![^\\s()'`,\"])[+-]?(?:\\d+/\\d+|(?:\\d+\\.?\\d*|\\.\\d+)(?:[eEdDfFsSlL][+-]?\\d+)?)(?![^\\s()'`,;\"])"
+    },
+    "constant": {
+      "name": "constant.language.lisp",
+      "match": "(?i)(?<![^\\s()'`,\"])(?:t|nil)(?![^\\s()'`,;\"])"
+    },
+    "special-form": {
+      "name": "keyword.control.lisp",
+      "match": "(?i)(?<![^\\s()'`,\"])(?:defun|defmacro|defvar|defparameter|defconstant|defstruct|defclass|defmethod|defgeneric|cond|if|when|unless|let|let\\*|lambda|progn|setq|setf|psetq|case|ecase|typecase|etypecase|loop|do|do\\*|dolist|dotimes|return|return-from|block|tagbody|go|and|or|not|quote|function|labels|flet|macrolet|handler-case|unwind-protect|multiple-value-bind|prog1|prog2|progv|catch|throw)(?![^\\s()'`,;\"])"
+    },
+    "builtin": {
+      "name": "support.function.lisp",
+      "match": "(?i)(?<![^\\s()'`,\"])(?:car|cdr|cons|list|append|null|atom|listp|numberp|symbolp|consp|eq|eql|equal|equalp|member|assoc|length|reverse|mapcar|mapcan|mapc|maplist|apply|funcall|max|min|mod|print|format|rem|abs|first|second|third|rest|last|nth|nthcdr|remove|delete|sort|reduce|find|position|subseq|vector|aref|elt|gcd|expt|sqrt|floor|ceiling|round|truncate|stringp|integerp|zerop|evenp|oddp|plusp|minusp|characterp|endp|copy-list|butlast|nreverse|princ|terpri|write-line|intern|char|string|c[ad]{2,4}r)(?![^\\s()'`,;\"])"
+    },
+    "operator": {
+      "name": "keyword.operator.lisp",
+      "match": "(?<![^\\s()'`,\"])(?:/=|<=|>=|1\\+|1-|\\+|-|\\*|/|=|<|>)(?![^\\s()'`,;\"])"
+    }
+  }
+}

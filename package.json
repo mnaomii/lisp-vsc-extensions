@@ -1,0 +1,73 @@
+{
+  "name": "lisp-colors",
+  "displayName": "Lisp Colors",
+  "description": "Common Lisp syntax highlighting for .lsp, .lisp and .cl files, plus a Run button that starts CLISP (via WSL).",
+  "publisher": "local",
+  "version": "0.0.2",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "main": "./extension.js",
+  "categories": [
+    "Programming Languages"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Running files is disabled; colors still work."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "lisp",
+        "aliases": [
+          "Lisp"
+        ],
+        "extensions": [
+          ".lsp",
+          ".lisp",
+          ".cl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lisp",
+        "scopeName": "source.lisp",
+        "path": "./lisp.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "lisp-colors.run",
+        "title": "Run Lisp File",
+        "category": "Lisp",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "lisp-colors.run",
+          "when": "resourceLangId == lisp && isWorkspaceTrusted",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "lisp-colors.run",
+          "when": "editorLangId == lisp && isWorkspaceTrusted"
+        }
+      ]
+    },
+    "configurationDefaults": {
+      "[lisp]": {
+        "editor.bracketPairColorization.enabled": true,
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+      }
+    }
+  }
+}
