@@ -16,10 +16,12 @@ function activate(context) {
       const doc = vscode.workspace.textDocuments.find((d) => d.uri.toString() === target.toString());
       if (doc && doc.isDirty && !(await doc.save())) return;
       if (terminal) terminal.dispose();
+      const file = path.basename(target.fsPath);
+      const win = process.platform === 'win32';
       terminal = vscode.window.createTerminal({
         name: 'CLISP',
-        shellPath: 'wsl.exe',
-        shellArgs: ['-e', 'clisp', '-q', '-i', path.basename(target.fsPath)],
+        shellPath: win ? 'wsl.exe' : 'clisp',
+        shellArgs: win ? ['-e', 'clisp', '-q', '-i', file] : ['-q', '-i', file],
         cwd: path.dirname(target.fsPath),
       });
       terminal.show();

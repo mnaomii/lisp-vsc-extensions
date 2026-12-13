@@ -1,9 +1,9 @@
 {
   "name": "lisp-colors",
   "displayName": "Lisp Colors",
-  "description": "Common Lisp syntax highlighting for .lsp, .lisp and .cl files, plus a Run button that starts CLISP (via WSL).",
+  "description": "Common Lisp syntax highlighting for .lsp, .lisp and .cl files, plus a Run button that starts CLISP (through WSL on Windows).",
   "publisher": "local",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "engines": {
     "vscode": "^1.75.0"
   },
